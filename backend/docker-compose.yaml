@@ -1,7 +1,7 @@
 services:
   postgres:
     image: postgres:15
-    container_name: postgres
+    container_name: db_task_manager
     environment:
       POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in backend/.env}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in backend/.env}
