@@ -1,6 +1,7 @@
 package com.example.taskmanager.web.error;
 
-import com.example.taskmanager.service.exception.LocalUserNotFoundException;
+import com.example.taskmanager.service.exception.UserNotFoundException;
+import com.example.taskmanager.service.exception.EmailAlreadyExistsException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -29,9 +30,15 @@ public class GlobalExceptionHandler {
                 .body(ApiError.of(HttpStatus.BAD_REQUEST, "Malformed or unreadable request body"));
     }
 
-    @ExceptionHandler(LocalUserNotFoundException.class)
-    public ResponseEntity<ApiError> handleLocalUserNotFound(LocalUserNotFoundException exception) {
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<ApiError> handleLocalUserNotFound(UserNotFoundException exception) {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(ApiError.of(HttpStatus.INTERNAL_SERVER_ERROR, exception.getMessage()));
+    }
+
+    @ExceptionHandler(EmailAlreadyExistsException.class)
+    public ResponseEntity<ApiError> handleEmailAlreadyExists(EmailAlreadyExistsException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .body(ApiError.of(HttpStatus.CONFLICT, exception.getMessage()));
     }
 }
